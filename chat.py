@@ -3,7 +3,8 @@ import sys
 from src.ingestion.repo_loader import clone_repo
 from src.ingestion.file_filter import get_code_files
 from src.ingestion.ast_chunker import chunk_any_file
-from src.indexing.vector_store import index_chunks, search
+from src.indexing.vector_store import index_chunks
+from src.retrieval.hybrid_retriever import HybridRetriever
 from src.llm.client import answer_question
 
 
@@ -19,7 +20,7 @@ def main():
     files = get_code_files(repo_path)
     chunks = [c for f in files for c in chunk_any_file(f, repo_path)]
     print(f"Found {len(files)} files, {len(chunks)} chunks. Indexing...")
-    index_chunks(repo_name, chunks)
+    retriever = HybridRetriever(repo_name, chunks)
 
     print("\nReady! Ask questions about the repo. Type 'exit' to quit.\n")
     while True:
@@ -28,7 +29,7 @@ def main():
             break
         if not q:
             continue
-        results = search(repo_name, q, k=5)
+        results = retriever.search(q, k=8)
         print("\nRepoLens:", answer_question(q, results), "\n")
 
 
