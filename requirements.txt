@@ -1,0 +1,4 @@
+gitpython==3.2.1
+chromadb==1.5.9
+groq==1.7.0
+python-dotenv
