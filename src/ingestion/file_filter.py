@@ -11,7 +11,8 @@ ALLOWED_EXTENSIONS = {
     ".md", ".txt", ".yml", ".yaml", ".json", ".toml", ".ipynb",
 }
 
-MAX_FILE_SIZE = 200_000  # bytes (~200 KB)
+MAX_FILE_SIZE = 200_000 # bytes 200kb
+MAX_NOTEBOOK_SIZE = 5_000_000   
 
 
 def get_code_files(repo_path: str) -> list[str]:
@@ -24,7 +25,8 @@ def get_code_files(repo_path: str) -> list[str]:
             if ext not in ALLOWED_EXTENSIONS:
                 continue
             path = os.path.join(root, name)
-            if os.path.getsize(path) > MAX_FILE_SIZE:
+            limit = MAX_NOTEBOOK_SIZE if ext == ".ipynb" else MAX_FILE_SIZE
+            if os.path.getsize(path) > limit:
                 continue
             files.append(path)
     return files

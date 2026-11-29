@@ -6,6 +6,7 @@ from src.ingestion.ast_chunker import chunk_any_file
 from src.indexing.vector_store import index_chunks
 from src.retrieval.hybrid_retriever import HybridRetriever
 from src.retrieval.reranker import rerank
+from src.analysis.onboarding import generate_onboarding
 from src.llm.client import answer_question
 
 
@@ -22,6 +23,11 @@ def main():
     chunks = [c for f in files for c in chunk_any_file(f, repo_path)]
     print(f"Found {len(files)} files, {len(chunks)} chunks. Indexing...")
     retriever = HybridRetriever(repo_name, chunks)
+    print("\n" + "=" * 60)
+    print("REPO OVERVIEW")
+    print("=" * 60)
+    print(generate_onboarding(repo_path))
+    print("=" * 60)
 
     print("\nReady! Ask questions about the repo. Type 'exit' to quit.\n")
     while True:
