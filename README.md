@@ -55,7 +55,7 @@ Python 3.12, GitPython, tree-sitter, ChromaDB, rank-bm25, fastembed (cross-encod
 ## Setup
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/Rohit2255/repolens.git
 cd repolens
 
 python -m venv venv
