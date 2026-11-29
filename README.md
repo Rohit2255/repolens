@@ -4,7 +4,7 @@ Chat with any public GitHub repository. Paste a repo URL and RepoLens writes an 
 
 I built it because I get lost when I open an unfamiliar repo: what does it do, where does it start, which file should I read first?
 
-![RepoLens demo](docs/Demo.png)
+![RepoLens demo](docs/demo.png)
 
 ## Features
 
