@@ -32,6 +32,7 @@ def index_chunks(repo_name: str, chunks: list[dict]) -> int:
                     "file_path": c["file_path"],
                     "start_line": c["start_line"],
                     "end_line": c["end_line"],
+                    "symbol": c.get("symbol", ""),
                 }
                 for c in part
             ],

@@ -2,7 +2,7 @@ import sys
 
 from src.ingestion.repo_loader import clone_repo
 from src.ingestion.file_filter import get_code_files
-from src.ingestion.chunker import chunk_file
+from src.ingestion.ast_chunker import chunk_any_file
 from src.indexing.vector_store import index_chunks, search
 from src.llm.client import answer_question
 
@@ -17,7 +17,7 @@ def main():
     repo_name = repo_path.replace("\\", "/").split("/")[-1]
 
     files = get_code_files(repo_path)
-    chunks = [c for f in files for c in chunk_file(f, repo_path)]
+    chunks = [c for f in files for c in chunk_any_file(f, repo_path)]
     print(f"Found {len(files)} files, {len(chunks)} chunks. Indexing...")
     index_chunks(repo_name, chunks)
 
