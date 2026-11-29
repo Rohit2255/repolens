@@ -5,6 +5,7 @@ from src.ingestion.file_filter import get_code_files
 from src.ingestion.ast_chunker import chunk_any_file
 from src.indexing.vector_store import index_chunks
 from src.retrieval.hybrid_retriever import HybridRetriever
+from src.retrieval.reranker import rerank
 from src.llm.client import answer_question
 
 
@@ -29,7 +30,8 @@ def main():
             break
         if not q:
             continue
-        results = retriever.search(q, k=8)
+        candidates = retriever.search(q, k=20)
+        results = rerank(q, candidates, top_k=8)
         print("\nRepoLens:", answer_question(q, results), "\n")
 
 
