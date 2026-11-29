@@ -1,0 +1,36 @@
+import sys
+
+from src.ingestion.repo_loader import clone_repo
+from src.ingestion.file_filter import get_code_files
+from src.ingestion.chunker import chunk_file
+from src.indexing.vector_store import index_chunks, search
+from src.llm.client import answer_question
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python chat.py <github_repo_url>")
+        return
+
+    url = sys.argv[1]
+    repo_path = clone_repo(url)
+    repo_name = repo_path.replace("\\", "/").split("/")[-1]
+
+    files = get_code_files(repo_path)
+    chunks = [c for f in files for c in chunk_file(f, repo_path)]
+    print(f"Found {len(files)} files, {len(chunks)} chunks. Indexing...")
+    index_chunks(repo_name, chunks)
+
+    print("\nReady! Ask questions about the repo. Type 'exit' to quit.\n")
+    while True:
+        q = input("You: ").strip()
+        if q.lower() in ("exit", "quit", "q"):
+            break
+        if not q:
+            continue
+        results = search(repo_name, q, k=5)
+        print("\nRepoLens:", answer_question(q, results), "\n")
+
+
+if __name__ == "__main__":
+    main()
