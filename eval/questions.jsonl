@@ -1,0 +1,20 @@
+{"question": "How does this library handle retries?", "expected_files": ["src/requests/adapters.py"]}
+{"question": "Where are cookies handled?", "expected_files": ["src/requests/cookies.py", "src/requests/models.py"]}
+{"question": "How would I send custom headers on every request?", "expected_files": ["src/requests/sessions.py"]}
+{"question": "How is HTTP basic authentication implemented?", "expected_files": ["src/requests/auth.py"]}
+{"question": "How does digest authentication work?", "expected_files": ["src/requests/auth.py"]}
+{"question": "How are redirects followed?", "expected_files": ["src/requests/sessions.py"]}
+{"question": "How is the response body decoded into text?", "expected_files": ["src/requests/models.py"]}
+{"question": "How are proxy settings read from environment variables?", "expected_files": ["src/requests/utils.py", "src/requests/sessions.py"]}
+{"question": "How is SSL certificate verification done?", "expected_files": ["src/requests/adapters.py", "src/requests/certs.py"]}
+{"question": "How is a JSON request body encoded?", "expected_files": ["src/requests/models.py"]}
+{"question": "Which exceptions can requests raise?", "expected_files": ["src/requests/exceptions.py"]}
+{"question": "How are timeouts handled?", "expected_files": ["src/requests/adapters.py", "src/requests/exceptions.py"]}
+{"question": "How are multipart file uploads encoded?", "expected_files": ["src/requests/models.py"]}
+{"question": "How does a Session keep cookies between requests?", "expected_files": ["src/requests/sessions.py", "src/requests/cookies.py"]}
+{"question": "How are query string parameters added to the URL?", "expected_files": ["src/requests/models.py"]}
+{"question": "What does raise_for_status do?", "expected_files": ["src/requests/models.py"]}
+{"question": "How does streaming a large response with iter_content work?", "expected_files": ["src/requests/models.py"]}
+{"question": "How is the default User-Agent header built?", "expected_files": ["src/requests/utils.py"]}
+{"question": "What is the top-level requests.get function and what does it call?", "expected_files": ["src/requests/api.py"]}
+{"question": "How are connection pools managed?", "expected_files": ["src/requests/adapters.py"]}

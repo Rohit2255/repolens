@@ -1,0 +1,267 @@
+{
+  "summary": {
+    "1 baseline (40-line + vector)": {
+      "hit_rate": 0.85,
+      "mrr": 0.61
+    },
+    "2 AST + vector": {
+      "hit_rate": 0.95,
+      "mrr": 0.679
+    },
+    "3 AST + hybrid": {
+      "hit_rate": 0.9,
+      "mrr": 0.62
+    },
+    "4 AST + hybrid + rerank": {
+      "hit_rate": 0.95,
+      "mrr": 0.758
+    }
+  },
+  "questions": [
+    {
+      "question": "How does this library handle retries?",
+      "expected": [
+        "src/requests/adapters.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 8,
+        "2 AST + vector": null,
+        "3 AST + hybrid": 4,
+        "4 AST + hybrid + rerank": 2
+      }
+    },
+    {
+      "question": "Where are cookies handled?",
+      "expected": [
+        "src/requests/cookies.py",
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How would I send custom headers on every request?",
+      "expected": [
+        "src/requests/sessions.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": null,
+        "2 AST + vector": 3,
+        "3 AST + hybrid": null,
+        "4 AST + hybrid + rerank": 2
+      }
+    },
+    {
+      "question": "How is HTTP basic authentication implemented?",
+      "expected": [
+        "src/requests/auth.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 2,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How does digest authentication work?",
+      "expected": [
+        "src/requests/auth.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 3,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How are redirects followed?",
+      "expected": [
+        "src/requests/sessions.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": null,
+        "2 AST + vector": 4,
+        "3 AST + hybrid": 6,
+        "4 AST + hybrid + rerank": 3
+      }
+    },
+    {
+      "question": "How is the response body decoded into text?",
+      "expected": [
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 2,
+        "3 AST + hybrid": 2,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How are proxy settings read from environment variables?",
+      "expected": [
+        "src/requests/sessions.py",
+        "src/requests/utils.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 2
+      }
+    },
+    {
+      "question": "How is SSL certificate verification done?",
+      "expected": [
+        "src/requests/adapters.py",
+        "src/requests/certs.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 3,
+        "2 AST + vector": 3,
+        "3 AST + hybrid": 2,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How is a JSON request body encoded?",
+      "expected": [
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "Which exceptions can requests raise?",
+      "expected": [
+        "src/requests/exceptions.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 5,
+        "2 AST + vector": 2,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": null
+      }
+    },
+    {
+      "question": "How are timeouts handled?",
+      "expected": [
+        "src/requests/adapters.py",
+        "src/requests/exceptions.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 5,
+        "2 AST + vector": 2,
+        "3 AST + hybrid": 2,
+        "4 AST + hybrid + rerank": 2
+      }
+    },
+    {
+      "question": "How are multipart file uploads encoded?",
+      "expected": [
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 7,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How does a Session keep cookies between requests?",
+      "expected": [
+        "src/requests/cookies.py",
+        "src/requests/sessions.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 2,
+        "2 AST + vector": 2,
+        "3 AST + hybrid": 3,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How are query string parameters added to the URL?",
+      "expected": [
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 3
+      }
+    },
+    {
+      "question": "What does raise_for_status do?",
+      "expected": [
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 2,
+        "3 AST + hybrid": 2,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How does streaming a large response with iter_content work?",
+      "expected": [
+        "src/requests/models.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "How is the default User-Agent header built?",
+      "expected": [
+        "src/requests/utils.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": null,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 1
+      }
+    },
+    {
+      "question": "What is the top-level requests.get function and what does it call?",
+      "expected": [
+        "src/requests/api.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 2,
+        "2 AST + vector": 6,
+        "3 AST + hybrid": null,
+        "4 AST + hybrid + rerank": 2
+      }
+    },
+    {
+      "question": "How are connection pools managed?",
+      "expected": [
+        "src/requests/adapters.py"
+      ],
+      "ranks": {
+        "1 baseline (40-line + vector)": 1,
+        "2 AST + vector": 1,
+        "3 AST + hybrid": 1,
+        "4 AST + hybrid + rerank": 1
+      }
+    }
+  ]
+}
