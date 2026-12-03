@@ -1,0 +1,9 @@
+venv/
+.git/
+.env
+__pycache__/
+*.pyc
+chroma_db/
+cloned_repos/
+docs/
+eval/results/

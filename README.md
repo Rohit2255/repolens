@@ -1,3 +1,13 @@
+---
+title: RepoLens
+emoji: 🧭
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8501
+pinned: false
+short_description: Understand any GitHub repo, with cited answers
+---
 # RepoLens
 
 Chat with any public GitHub repository. Paste a repo URL and RepoLens writes an onboarding guide for it, then answers questions about the code with file paths and line numbers as citations.
